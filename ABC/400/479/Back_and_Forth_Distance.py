@@ -3,12 +3,22 @@ l=list(map(int,input().split()))
 r=list(map(int,input().split()))
 query=[list(map(int,input().split())) for _ in range(q)]
 
-one=0
+
 for s,t in query:
+    #ゴールが右
     if s - t < 0:
-        one = r[s-1]
-    else:
-        one = l[t-1]
+        if l[s-2] >= r[s-2]:
+            ans = r[s-1]
+            print(ans)
+        else:
+            print("no")
+    #ゴールが左
+    elif s - t > 0:
+        if l[s-2] <= r[s-2]:
+            ans = l[s-1]
+            print(ans)
+        else:
+            print("no")
 
 
-    print(one)
+    

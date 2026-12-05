@@ -31,7 +31,42 @@ for a, b in edges:
 
 dist = bfs(G, 0)            # 頂点 1（index 0）から BFS
 print(dist)                 # [0, 1, 1, 2, 3, -1]
+# =====================
+# BFS（幅優先探索）グリッドver
+# =====================
+from collections import deque
 
+def grid_bfs(S, sy, sx):
+    """
+    グリッド上でスタートからの最短距離(移動回数)を求める。
+    S:グリッド(文字列のリスト)
+    sy, sx:スタートの位置(0始まり)
+    wall:通れないマスの文字
+    戻り値:dist[y][x](たどり着けないマスは-1)
+    """
+    H, W = len(S), len(S[0])
+    dist = [[-1] * W for _ in range(H)]
+    dist[sy][sx] = 0
+    q = deque([(sy, sx)])
+    while q:
+        y, x = q.popleft()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = y + dy, x + dx
+            if not (0 <= ny < H and 0 <= nx < W):   # 範囲外
+                continue
+            if dist[ny][nx] != -1:                  # 訪問済み
+                continue
+            if S[ny][nx] == "#":                   # 壁があれば飛ばす
+                continue
+            dist[ny][nx] = dist[y][x] + 1
+            q.append((ny, nx))
+    return dist
+
+H, W = map(int, input().split())
+S = [input() for _ in range(H)]
+
+dist = grid_bfs(S, 0, 0)
+print(dist[H-1][W-1])
 #===========================
 #多始点DFS
 #===========================
