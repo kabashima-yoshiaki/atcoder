@@ -1,28 +1,32 @@
 n,m=map(int,input().split())
-G=[[] for _ in range(n)]
+e=[[]for _ in range(n)]
 for _ in range(m):
-    a,b=map(int,input().split())
-    a-=1
-    b-=1
-    G[a].append(b)
-    G[b].append(a)
+    a, b = map(lambda x:int(x)-1,input().split())
+    e[a].append(b)
+    e[b].append(a)
 
-seen = [False]*(n)
-stack = [0]
-seen[0] = True
-
-while stack:
-    v = stack.pop()
-    for nv in G[v]:
-        if not seen[nv]:
-            seen[nv] = True
-            stack.append(nv)
-
-if not all(seen):
+if (n != m):
     print("No")
     exit()
 
-if all(len(i) == 2 for i in G):
+visited = [False]*n
+
+q = [[-1, 0]]
+
+while q:
+    t, u = q.pop()
+
+    if visited[u]:
+        last = u
+        break
+
+    visited[u] = True
+
+    for v in e[u]:
+        if t != v:
+            q.append([u,v])
+
+if all(visited) and last == 0:
     print("Yes")
 else:
     print("No")

@@ -1,4 +1,3 @@
-
 n = int(input())
 p = list(map(lambda x:int(x) - 1, input().split()))
 
