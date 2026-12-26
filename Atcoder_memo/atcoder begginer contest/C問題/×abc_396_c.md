@@ -1,4 +1,5 @@
 https://atcoder.jp/contests/abc396/tasks/abc396_c
+https://atcoder.jp/contests/abc396/tasks/abc396_c
 - 解けなかった
 - 白のボール数以上黒のボールを持つ条件下で価値が最大にするにはどうすればいいかという問題。
 #### 回答１
